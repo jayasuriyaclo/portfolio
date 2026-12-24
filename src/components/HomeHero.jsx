@@ -16,22 +16,22 @@ import SecurityAnalysisWidget from './SecurityAnalysisWidget';
 const capabilities = [
   {
     id: 1,
-    title: 'Identity Security',
-    description: 'Microsoft Entra ID, conditional access policies, MFA hardening, and Zero Trust principles.',
+    title: 'Identity & Access',
+    description: 'Access support in Microsoft Entra ID and Active Directory, MFA setup, and basic Conditional Access.',
     Icon: KeyRound,
     borderColors: 'from-[#ff4b17] via-[#f000d0] to-[#ff4b17]'
   },
   {
     id: 2,
-    title: 'Cloud Administration',
-    description: 'Azure governance, endpoint management, secure baseline configurations and compliance.',
+    title: 'Cloud Support',
+    description: 'Daily health checks, connectivity troubleshooting and mailbox migrations across Microsoft 365 and Azure.',
     Icon: Cloud,
     borderColors: 'from-[#23c100] via-[#8400ff] to-[#23c100]'
   },
   {
     id: 3,
-    title: 'Threat Protection',
-    description: 'Microsoft Defender monitoring, alert triage, threat hunting and incident response.',
+    title: 'Email Security',
+    description: 'Anti-phishing, anti-spam, anti-malware and Safe Attachments policies in Defender for Office 365.',
     Icon: ShieldCheck,
     borderColors: 'from-[#8400ff] via-[#ff4b17] to-[#8400ff]'
   },
@@ -39,7 +39,7 @@ const capabilities = [
 
 const adminSuiteSkills = [
   'Exchange Online', 'Teams', 'SharePoint',
-  'OneDrive', 'Intune', 'Entra ID', 'Defender',
+  'OneDrive', 'Entra ID', 'Defender',
 ];
 
 // ── Sub-components ────────────────────────────────────
@@ -201,7 +201,7 @@ const HomeHero = () => {
                   className="text-[12px] font-bold uppercase tracking-[0.25em]"
                   style={{ color: 'var(--accent-1)' }}
                 >
-                  IT Systems Administrator •
+                  L1 Cloud Infrastructure Engineer •
                 </p>
               ))}
             </div>
@@ -222,15 +222,15 @@ const HomeHero = () => {
 
           {/* Tagline */}
           <p className="mt-6 text-[1.1rem] font-semibold leading-[1.7] text-white/80">
-            I run{' '}
+            I support{' '}
             <span className="text-white">Microsoft 365</span>,{' '}
             <span className="text-white">Azure</span> and{' '}
-            <span className="text-white">Entra ID</span>, with a focus on security.
+            <span className="text-white">Entra ID</span> environments for client organisations.
           </p>
 
           {/* Description */}
           <p className="mt-3 text-[0.95rem] leading-[1.75] text-white/50">
-            I set up Conditional Access and MFA in Entra ID, keep devices compliant in Intune, and work through alerts in Defender.
+            I run daily health checks, troubleshoot access issues, and help senior engineers with mailbox migrations and security policies.
           </p>
 
           <HeroButtons />
@@ -238,9 +238,8 @@ const HomeHero = () => {
           {/* Stat row */}
           <div className="mt-10 flex flex-wrap gap-5 sm:gap-10 border-t border-[var(--card-border)] pt-7">
             {[
-              { value: '2+', label: 'Years Experience' },
-              { value: '50+', label: 'Endpoints Managed' },
-              { value: '100%', label: 'Uptime Focus' },
+              { value: '1.5+', label: 'Years, including internship' },
+              { value: 'EMEA, APAC, NA', label: 'Support hours covered' },
             ].map(({ value, label }) => (
               <div key={label}>
                 <p

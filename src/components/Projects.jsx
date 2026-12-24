@@ -7,55 +7,43 @@ import PopUp from './PopUp';
 const projects = [
   {
     id: 1,
-    title: 'Microsoft 365 Tenant Hardening',
-    category: 'Security & Compliance',
+    title: 'Microsoft 365 Security Policy Hardening',
+    category: 'Client Work',
     description:
-      'Hardened the Microsoft 365 tenant of a mid-sized organization. I wrote Conditional Access policies, enforced MFA, applied Microsoft compliance baselines and raised Secure Score to 87%.',
-    tags: ['Entra ID', 'Conditional Access', 'MFA', 'Secure Score', 'Compliance'],
-    Icon: Key,
+      'A review of tenant security settings across Conditional Access, anti-phishing, anti-spam, anti-malware and Safe Attachments, followed by improved policies aligned with Microsoft security baselines.',
+    myPart: 'Assisted with the review, helped prepare the new policies, and documented them for client sign-off.',
+    tags: ['Entra ID', 'Conditional Access', 'Defender for Office 365'],
+    Icon: Shield,
     accentColor: 'var(--accent-1)',
-    metrics: [
-      { value: '87%', label: 'Secure Score' },
-      { value: '15+', label: 'CA Policies' },
-      { value: '0',   label: 'Breaches' },
-    ],
   },
   {
     id: 2,
-    title: 'Zero Trust Endpoint Management',
-    category: 'Endpoint Security',
+    title: 'Mailbox and Tenant Migrations',
+    category: 'Client Work',
     description:
-      'Rolled out Microsoft Intune for MDM and MAM on Windows, iOS and Android. I set up compliance policies, configuration profiles and remediation scripts, and new devices enroll through Autopilot in under an hour.',
-    tags: ['Intune', 'MDM', 'MAM', 'Autopilot', 'Compliance'],
-    Icon: Shield,
+      'User and shared mailbox migrations to Exchange Online, and tenant-to-tenant moves of users, mailboxes and related data.',
+    myPart: 'Supported pre-checks, batch planning, cutover and post-migration validation under senior engineers.',
+    tags: ['Exchange Online', 'Tenant-to-Tenant', 'Identity Mapping'],
+    Icon: Cloud,
     accentColor: 'var(--accent-2)',
-    metrics: [
-      { value: '50+', label: 'Devices' },
-      { value: '100%', label: 'Encrypted' },
-      { value: '< 1h', label: 'Onboarding' },
-    ],
   },
   {
     id: 3,
-    title: 'Defender XDR Threat Response',
-    category: 'Threat Detection',
+    title: 'MFA for Remote Desktop Gateway',
+    category: 'Lab Project',
     description:
-      'Built a threat hunting and incident response process in Microsoft Defender XDR. I wrote KQL hunting queries, alert correlation rules and automated response playbooks.',
-    tags: ['Defender XDR', 'KQL', 'SIEM', 'Threat Hunting', 'IR Playbooks'],
-    Icon: Cloud,
+      'A proof of concept that enforces MFA on Remote Desktop Gateway sign-ins, using Network Policy Server with the Microsoft Entra MFA extension over RADIUS.',
+    myPart: 'Built the lab and documented the architecture of the solution.',
+    tags: ['Entra MFA', 'NPS', 'RADIUS', 'RD Gateway'],
+    Icon: Key,
     accentColor: 'var(--accent-3)',
-    metrics: [
-      { value: '65%', label: 'Faster MTTD' },
-      { value: '20+', label: 'KQL Queries' },
-      { value: '8',   label: 'Playbooks' },
-    ],
   },
 ];
 
 // ── Sub-components ─────────────────────────────────────
 
 const ProjectCard = ({ project }) => {
-  const { title, category, description, tags, Icon, accentColor, metrics } = project;
+  const { title, category, description, myPart, tags, Icon, accentColor } = project;
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-none border border-[var(--card-border)] bg-[var(--card-bg)] shadow-[var(--shadow-md)] transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_56px_var(--accent-glow)] hover:border-[var(--accent-1)]"
@@ -97,21 +85,10 @@ const ProjectCard = ({ project }) => {
           {description}
         </p>
 
-        {/* Metrics */}
-        <div className="mt-5 grid grid-cols-3 divide-x divide-[var(--card-border)] rounded-none border border-[var(--card-border)] bg-[var(--input-bg)] py-3">
-          {metrics.map(({ value, label }) => (
-            <div key={label} className="px-3 text-center">
-              <p
-                className="text-[18px] font-black text-white"
-                style={{
-                  fontFamily: 'var(--font-head)',
-                }}
-              >
-                {value}
-              </p>
-              <p className="text-[11px] text-white/70 font-bold uppercase tracking-wider mt-0.5">{label}</p>
-            </div>
-          ))}
+        {/* My part */}
+        <div className="mt-5 rounded-none border border-[var(--card-border)] bg-[var(--input-bg)] p-4">
+          <p className="text-[12px] font-bold text-white">My part</p>
+          <p className="mt-1 text-[13px] leading-[1.7] text-white/70">{myPart}</p>
         </div>
 
         {/* Tags */}
@@ -146,10 +123,10 @@ const Projects = () => {
             Featured Projects
           </div>
           <h2 className="text-4xl font-black tracking-[-0.03em] text-white sm:text-5xl">
-            What I've Built
+            What I've Worked On
           </h2>
           <p className="mt-4 mx-auto max-w-2xl text-[16px] leading-[1.8] text-white/50">
-            Three projects from my work in identity security, endpoint management and threat detection.
+            Two areas of client work I supported, and one lab project I built myself.
           </p>
         </div>
 

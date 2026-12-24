@@ -41,7 +41,7 @@ const Partners = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col items-center text-center">
           <span className="mb-3 text-[11px] font-black uppercase tracking-[0.4em] text-white/40">
-            Trusted By
+            Work
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-wider" style={{ fontFamily: 'var(--font-head)' }}>
             My Network
@@ -51,7 +51,7 @@ const Partners = () => {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           <PartnerCard
             type="Experience"
-            title="A company I have worked with."
+            title="Where I work as a Technical Consultant."
             name="TOCUMULUS"
             img={tocumulusImg}
             scale={1.1}

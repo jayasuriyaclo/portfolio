@@ -132,7 +132,7 @@ const Contact = () => {
                   Let's Connect
                 </h3>
                 <p className="mt-2 text-sm text-white/60 leading-[1.7]">
-                  I'm open to IT and security roles, and happy to talk shop with other admins.
+                  I'm open to L1 cloud, Microsoft 365 and Azure support roles, and happy to talk shop with other admins.
                 </p>
               </div>
             </div>

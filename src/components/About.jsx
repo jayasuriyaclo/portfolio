@@ -9,25 +9,38 @@ const values = [
     id: 1,
     Icon: Lock,
     title: 'Security First',
-    description: 'Before I change a setting, I check what it does to security.',
+    description: 'Before a setting changes, I check what it does to security.',
   },
   {
     id: 2,
     Icon: Zap,
     title: 'Proactive',
-    description: 'I patch vulnerabilities and review alerts before they turn into incidents.',
+    description: 'I run daily health checks and record the results, so problems show up early.',
   },
   {
     id: 3,
     Icon: BookOpen,
     title: 'Always Learning',
-    description: 'I work through TryHackMe rooms to keep up with new attack techniques.',
+    description: 'I am learning Microsoft Sentinel and practise security in TryHackMe rooms.',
   },
   {
     id: 4,
     Icon: Users,
     title: 'Team-Oriented',
-    description: 'I write down what I changed and why, so the next admin can follow it.',
+    description: 'I write clear handover notes and runbooks, so the next shift can follow them.',
+  },
+];
+
+const experience = [
+  {
+    role: 'Technical Consultant',
+    detail: 'ToCumulus Technology, Chennai. Working as an L1 Cloud Infrastructure Engineer.',
+    period: 'October 2025 – Present',
+  },
+  {
+    role: 'Internship',
+    detail: 'ToCumulus Technology, Chennai. Converted to a full-time employee after 5 months.',
+    period: 'June 2025 – October 2025',
   },
 ];
 
@@ -66,7 +79,7 @@ const About = () => {
             Who I Am
           </h2>
           <p className="mt-4 mx-auto max-w-2xl text-[16px] leading-[1.8] text-white/50 text-center">
-            IT administrator working in Microsoft 365 and Azure, mostly on identity and device security.
+            L1 cloud engineer supporting Microsoft 365 and Azure, from daily operations to migrations and identity.
           </p>
         </div>
 
@@ -84,26 +97,22 @@ const About = () => {
             </h3>
           </div>
           <p className="text-[15px] leading-[1.85] text-white/60">
-            I'm <strong className="text-white font-bold">Jayasuriya</strong>, an IT Systems Administrator based in <strong className="text-white font-bold">Chennai, India</strong>. I got into IT because I wanted to know how networks and user accounts connect. Now I spend most of my time locking them down.
+            I'm <strong className="text-white font-bold">Jayasuriya</strong>, an L1 Cloud Infrastructure Engineer based in <strong className="text-white font-bold">Chennai, India</strong>. I got into IT because I wanted to know how networks and user accounts connect. Now I support both for client organisations.
           </p>
           <p className="mt-4 text-[15px] leading-[1.85] text-white/60">
-            My work is in the <strong className="text-white font-bold">Microsoft security stack</strong>. I configure Conditional Access and MFA in Entra ID, manage devices with Intune, watch for threats in Defender, and administer Exchange Online, Teams and SharePoint.
+            I work with <strong className="text-white font-bold">Microsoft 365 and Azure</strong> under senior engineers. I carry out health checks, troubleshoot access and connectivity issues, support mailbox and tenant migrations to Exchange Online, and help review security policies in Entra ID and Defender for Office 365.
           </p>
           <p className="mt-4 text-[15px] leading-[1.85] text-white/60">
             My goal is to tighten security without making anyone's daily work harder.
           </p>
 
-          {/* Stats */}
-          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[var(--card-border)] pt-6">
-            {[
-              { value: '2+', label: 'Years in IT' },
-              { value: '50+', label: 'Endpoints' },
-            ].map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <p className="text-2xl font-black text-white" style={{ fontFamily: 'var(--font-head)', background: 'var(--accent-grad)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                  {value}
-                </p>
-                <p className="mt-1 text-[12px] font-semibold text-white/70">{label}</p>
+          {/* Experience */}
+          <div className="mt-8 grid gap-6 border-t border-[var(--card-border)] pt-6 sm:grid-cols-2">
+            {experience.map(({ role, detail, period }) => (
+              <div key={role}>
+                <p className="text-[12px] font-semibold text-white/70">{period}</p>
+                <h4 className="mt-1 text-[16px] font-bold text-white">{role}</h4>
+                <p className="mt-1 text-[13px] leading-[1.7] text-white/60">{detail}</p>
               </div>
             ))}
           </div>

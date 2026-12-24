@@ -1,81 +1,60 @@
 import React from 'react';
-import { Cpu, LayoutGrid, ShieldCheck, Crosshair } from 'lucide-react';
+import { Cpu, LayoutGrid, ShieldCheck, Cloud } from 'lucide-react';
 import PopUp from './PopUp';
 
 // ── Data ──────────────────────────────────────────────
 
+// note: shown only where my knowledge is still basic
 const skillGroups = [
   {
     id: 1,
     category: 'Microsoft 365',
     Icon: LayoutGrid,
     skills: [
-      { name: 'Exchange Online',   level: 5 },
-      { name: 'Teams Admin',       level: 5 },
-      { name: 'SharePoint',        level: 4 },
-      { name: 'OneDrive',          level: 4 },
-      { name: 'M365 Admin Center', level: 5 },
+      { name: 'Exchange Online' },
+      { name: 'Teams' },
+      { name: 'SharePoint Online' },
+      { name: 'OneDrive' },
+      { name: 'M365 Admin Center' },
+      { name: 'Mailbox & Tenant Migration' },
     ],
   },
   {
     id: 2,
-    category: 'Identity & Security',
+    category: 'Identity & Access',
     Icon: ShieldCheck,
     skills: [
-      { name: 'Entra ID (AAD)',     level: 5 },
-      { name: 'Conditional Access', level: 4 },
-      { name: 'MFA & SSPR',         level: 5 },
-      { name: 'Privileged Identity',level: 4 },
-      { name: 'Zero Trust',         level: 4 },
+      { name: 'Microsoft Entra ID' },
+      { name: 'MFA' },
+      { name: 'Entra Connect Sync' },
+      { name: 'Conditional Access', note: 'Basic' },
+      { name: 'SSO & SAML 2.0', note: 'Concepts' },
+      { name: 'Active Directory', note: 'Working knowledge' },
     ],
   },
   {
     id: 3,
-    category: 'Threat Protection',
-    Icon: Crosshair,
+    category: 'Azure & Security',
+    Icon: Cloud,
     skills: [
-      { name: 'Defender for 365',      level: 5 },
-      { name: 'Defender for Endpoint', level: 4 },
-      { name: 'Threat Hunting',        level: 4 },
-      { name: 'Alert Triage',          level: 5 },
-      { name: 'SIEM Basics',           level: 3 },
+      { name: 'Azure Virtual Machines' },
+      { name: 'Azure Backup' },
+      { name: 'Defender for Office 365' },
+      { name: 'Azure Virtual Desktop', note: 'Basic' },
+      { name: 'Microsoft Sentinel', note: 'Basic' },
+      { name: 'PowerShell', note: 'Basic' },
     ],
   },
 ];
 
-// level 1–5: how many filled dots out of 5
-
-const toolBadges = [
-  'PowerShell', 'Microsoft Graph', 'Azure CLI', 'Active Directory',
-  'DNS / DHCP', 'Group Policy', 'ITSM / ServiceNow', 'KQL',
-  'Windows Server', 'Hyper-V', 'Networking', 'VPN / Firewall',
-];
-
-// ── Label map ─────────────────────────────────────────
-const levelLabel = { 5: 'Expert', 4: 'Advanced', 3: 'Proficient', 2: 'Familiar', 1: 'Learning' };
-const labelColor  = {
-  Expert:    'border-[var(--accent-1)] text-[var(--accent-1)] bg-[var(--accent-soft)]',
-  Advanced:  'border-[var(--accent-3)] text-[var(--accent-3)] bg-[var(--accent-soft)]',
-  Proficient:'border-[var(--accent-2)] text-[var(--accent-2)] bg-[var(--accent-soft)]',
-  Familiar:  'border-[var(--card-border)] text-white/40',
-  Learning:  'border-[var(--card-border)] text-white/30',
-};
-
 // ── Sub-components ─────────────────────────────────────
 
-const SkillRow = ({ name, level }) => {
-  const label = levelLabel[level];
-  return (
-    <div className="flex items-center justify-between gap-3 py-2.5 border-b border-[var(--card-border)] last:border-0">
-      <span className="text-[13.5px] font-bold text-white/70">{name}</span>
-      <span
-        className={`rounded-none border px-2.5 py-0.5 text-[11px] font-black shrink-0 uppercase tracking-widest ${labelColor[label]}`}
-      >
-        {label}
-      </span>
-    </div>
-  );
-};
+const SkillRow = ({ name, note }) => (
+  <div className="flex min-h-[46px] items-center justify-between gap-3 py-2.5 border-b border-[var(--card-border)] last:border-0">
+    <span className="text-[13.5px] font-bold text-white/70">{name}</span>
+    {note && <span className="shrink-0 text-[12px] font-medium text-white/50">{note}</span>}
+  </div>
+);
 
 const SkillGroupCard = ({ category, Icon, skills }) => (
   <div className="group rounded-none border border-[var(--card-border)] bg-[var(--card-bg)] p-6 shadow-[var(--shadow-md)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_var(--accent-glow)] hover:border-[var(--accent-1)]">
@@ -91,8 +70,8 @@ const SkillGroupCard = ({ category, Icon, skills }) => (
       </h3>
     </div>
     <div>
-      {skills.map(({ name, level }) => (
-        <SkillRow key={name} name={name} level={level} />
+      {skills.map(({ name, note }) => (
+        <SkillRow key={name} name={name} note={note} />
       ))}
     </div>
   </div>
@@ -115,10 +94,10 @@ const Skills = () => {
             Technical Skills
           </div>
           <h2 className="text-4xl font-black tracking-[-0.03em] text-white sm:text-5xl" style={{ fontFamily: 'var(--font-head)' }}>
-            My Expertise
+            What I Work With
           </h2>
           <p className="mt-4 mx-auto max-w-2xl text-[16px] leading-[1.8] text-white/50 text-center">
-            The Microsoft 365 and security tools I use at work, and how well I know each one.
+            The Microsoft 365, identity and Azure tools I support, with a note where my knowledge is still basic.
           </p>
         </div>
 

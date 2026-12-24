@@ -1,6 +1,6 @@
 # Jayasuriya - Portfolio
 
-I am Jayasuriya, an IT Systems Administrator in Chennai, India. I work on Microsoft 365 security, Entra ID and device management with Intune.
+I am Jayasuriya, an L1 Cloud Infrastructure Engineer in Chennai, India. I support Microsoft 365, Azure and Entra ID, including mailbox migrations and security policies.
 
 ## Sitemap Links
 - [Home](/)
