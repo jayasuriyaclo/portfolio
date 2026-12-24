@@ -61,8 +61,8 @@ const Partners = () => {
           />
           <PartnerCard
             type="Collaboration"
-            title="A partner I have collaborated with."
-            name="Shams"
+            title="SHAMS Power Company, a company I have worked with."
+            name="SHAMS Power Company"
             img={shamsImg}
             scale={1}
             innerScale={2.5}
